@@ -95,11 +95,21 @@ function liderdent_get_doctor_profile( string $title ): ?array {
  * @return array<string, list<array{file:string,date:string,place:string,org:string,title:string,lecturer:string}>>
  */
 function liderdent_doctor_certificates_map(): array {
-    $dir = 'assets/img/certs/safaryan/';
+    $asryan_dir  = 'assets/img/certs/safaryan/';
+    $hmyz_dir    = 'assets/img/certs/hmyz/';
+    $markova_dir = 'assets/img/certs/markova/';
     return [
         'asryan-mariam-araratovna' => [
             [
-                'file'     => $dir . 'endodontics-2016.jpg',
+                'file'     => $asryan_dir . 'prodoctorov-2026.jpg',
+                'date'     => '1 ноября 2026',
+                'place'    => 'Красноярский край',
+                'org'      => 'ПроДокторов премия 2026',
+                'title'    => 'I место — Выбор пациентов в рейтинге стоматологов',
+                'lecturer' => '',
+            ],
+            [
+                'file'     => $asryan_dir . 'endodontics-2016.jpg',
                 'date'     => '23 октября 2016',
                 'place'    => 'Нижний Новгород',
                 'org'      => 'C.T. DENT',
@@ -107,12 +117,32 @@ function liderdent_doctor_certificates_map(): array {
                 'lecturer' => 'Мер И.Я.',
             ],
             [
-                'file'     => $dir . 'restoration-2016.jpg',
+                'file'     => $asryan_dir . 'restoration-2016.jpg',
                 'date'     => '24 ноября 2016',
                 'place'    => 'Нижний Новгород',
                 'org'      => 'C.T. DENT',
                 'title'    => 'Восстановление зубного ряда прямыми реставрациями соблюдая баланс окклюзионных нагрузок',
                 'lecturer' => 'Бедердинов Д.Ш.',
+            ],
+        ],
+        'hmyz-svetlana-sergeevna' => [
+            [
+                'file'     => $hmyz_dir . 'prodoctorov-2026.jpg',
+                'date'     => '1 ноября 2026',
+                'place'    => 'Красноярский край',
+                'org'      => 'ПроДокторов премия 2026',
+                'title'    => 'II место — Выбор пациентов в рейтинге пародонтологов',
+                'lecturer' => '',
+            ],
+        ],
+        'markova-kristina-pavlovna' => [
+            [
+                'file'     => $markova_dir . 'prodoctorov-2026.jpg',
+                'date'     => '1 ноября 2026',
+                'place'    => 'Красноярский край',
+                'org'      => 'ПроДокторов премия 2026',
+                'title'    => 'III место — Выбор пациентов в рейтинге детских ортодонтов',
+                'lecturer' => '',
             ],
         ],
     ];
@@ -240,7 +270,9 @@ function liderdent_render_doctor_certificates( $post = null ): void {
                     $cert['lecturer'] ? 'Лектор: ' . $cert['lecturer'] : '',
                 ] );
                 $caption = implode( '. ', $caption_parts );
-                $alt     = $cert['title'] !== '' ? $cert['title'] : ( 'Сертификат — ' . $doctor );
+                $alt     = $cert['title'] !== ''
+                    ? ( $doctor . ' — ' . $cert['title'] )
+                    : ( 'Сертификат — ' . $doctor );
                 ?>
                 <a class="specialist-certs__card"
                    href="<?php echo esc_url( $cert['url'] ); ?>"
